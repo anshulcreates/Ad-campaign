@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampaignAI — Ad Campaign Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ========================================================
+         VIEW 1: BRIEF — Form + Chat toggle (Step 1)
+    ========================================================= -->
+    <div id="chat-view" class="view active">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">CampaignAI</span>
+            </div>
+            <div class="step-indicator">Step 1 of 5 — Product Brief</div>
+        </header>
+
+        <!-- Mode toggle bar -->
+        <div class="mode-tabs-bar">
+            <div class="mode-tabs">
+                <button class="mode-tab active" id="tab-form" onclick="switchMode('form')">
+                    <span class="tab-icon">📋</span> Fill a Form
+                </button>
+                <button class="mode-tab" id="tab-chat" onclick="switchMode('chat')">
+                    <span class="tab-icon">💬</span> Chat with AI
+                </button>
+            </div>
+        </div>
+
+        <!-- ── FORM MODE ── -->
+        <div id="form-mode-panel" class="mode-panel active">
+            <div class="form-container">
+                <div class="form-hero">
+                    <h1 class="form-title">Tell us about your product</h1>
+                    <p class="form-subtitle">Fill in the brief below and we'll generate 3 personalised campaign strategies for you.</p>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label class="form-label" for="f-product-name">Product / Service Name <span class="req">*</span></label>
+                        <input type="text" id="f-product-name" class="form-input" placeholder="e.g. BrewMate Coffee Subscription"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="f-audience">Target Audience <span class="req">*</span></label>
+                        <input type="text" id="f-audience" class="form-input" placeholder="e.g. 25–40 professionals who love specialty coffee"/>
+                    </div>
+
+                    <div class="form-group form-group--full">
+                        <label class="form-label" for="f-description">Product Description <span class="req">*</span></label>
+                        <textarea id="f-description" class="form-textarea" rows="3" placeholder="Describe what your product is, how it works, and what makes it unique..."></textarea>
+                    </div>
+
+                    <div class="form-group form-group--full">
+                        <label class="form-label" for="f-problem">Problem It Solves <span class="req">*</span></label>
+                        <textarea id="f-problem" class="form-textarea" rows="2" placeholder="What frustration, gap, or need does your product address?"></textarea>
+                    </div>
+
+                    <div class="form-group form-group--full">
+                        <label class="form-label">Campaign Emotion <span class="req">*</span></label>
+                        <p class="form-hint">Select the primary feeling you want your campaign to evoke</p>
+                        <div class="chip-group" id="emotion-chips" data-single="true">
+                            <button class="chip" data-value="Trust">Trust</button>
+                            <button class="chip" data-value="Excitement">Excitement</button>
+                            <button class="chip" data-value="Luxury">Luxury</button>
+                            <button class="chip" data-value="Happiness">Happiness</button>
+                            <button class="chip" data-value="Urgency">Urgency</button>
+                            <button class="chip" data-value="Nostalgia">Nostalgia</button>
+                            <button class="chip" data-value="Pride">Pride</button>
+                            <button class="chip" data-value="Curiosity">Curiosity</button>
+                            <button class="chip" data-value="Empowerment">Empowerment</button>
+                            <button class="chip" data-value="FOMO">FOMO</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group form-group--full">
+                        <label class="form-label">Brand Personality <span class="req">*</span></label>
+                        <p class="form-hint">How does your brand sound and feel?</p>
+                        <div class="chip-group" id="personality-chips" data-single="true">
+                            <button class="chip" data-value="Fun &amp; Playful">Fun &amp; Playful</button>
+                            <button class="chip" data-value="Premium &amp; Elegant">Premium &amp; Elegant</button>
+                            <button class="chip" data-value="Bold &amp; Daring">Bold &amp; Daring</button>
+                            <button class="chip" data-value="Minimal &amp; Clean">Minimal &amp; Clean</button>
+                            <button class="chip" data-value="Friendly &amp; Warm">Friendly &amp; Warm</button>
+                            <button class="chip" data-value="Professional">Professional</button>
+                            <button class="chip" data-value="Quirky &amp; Unconventional">Quirky &amp; Unconventional</button>
+                            <button class="chip" data-value="Authoritative &amp; Expert">Authoritative &amp; Expert</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group form-group--full">
+                        <label class="form-label">Target Platforms <span class="req">*</span></label>
+                        <p class="form-hint">Select all platforms you want to advertise on</p>
+                        <div class="chip-group" id="platform-chips" data-single="false">
+                            <button class="chip" data-value="Instagram">Instagram</button>
+                            <button class="chip" data-value="TikTok">TikTok</button>
+                            <button class="chip" data-value="YouTube">YouTube</button>
+                            <button class="chip" data-value="Facebook">Facebook</button>
+                            <button class="chip" data-value="LinkedIn">LinkedIn</button>
+                            <button class="chip" data-value="Google Ads">Google Ads</button>
+                            <button class="chip" data-value="Twitter/X">Twitter/X</button>
+                            <button class="chip" data-value="Pinterest">Pinterest</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group form-group--full">
+                        <label class="form-label" for="f-competitors">Competitors / Reference Brands <span class="opt">(optional)</span></label>
+                        <input type="text" id="f-competitors" class="form-input" placeholder="e.g. Nespresso, Blue Bottle Coffee — brands you admire or compete with"/>
+                    </div>
+
+                </div><!-- /form-grid -->
+
+                <div class="form-submit-row">
+                    <div id="form-error" class="form-error" style="display:none"></div>
+                    <button id="generate-btn" class="generate-btn">
+                        <span id="generate-btn-text">Generate My Campaigns ⚡</span>
+                        <div id="generate-spinner" class="btn-spinner" style="display:none"></div>
+                    </button>
+                </div>
+            </div><!-- /form-container -->
+        </div><!-- /form-mode-panel -->
+
+        <!-- ── CHAT MODE ── -->
+        <div id="chat-mode-panel" class="mode-panel">
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="user-input" class="chat-input"
+                           placeholder="Type your answer..." autocomplete="off"/>
+                    <button id="send-btn" class="send-btn">Send ➜</button>
+                </div>
+            </div>
+        </div><!-- /chat-mode-panel -->
+
+    </div><!-- /chat-view -->
+
+    <!-- ========================================================
+         VIEW 2: CAMPAIGNS — Summary + 3 Campaign Cards (Steps 2–4)
+    ========================================================= -->
+    <div id="campaigns-view" class="view">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">CampaignAI</span>
+            </div>
+            <button class="restart-btn" onclick="restartApp()">← Start Over</button>
+        </header>
+
+        <div class="results-container">
+
+            <!-- Step 2: Understanding Summary -->
+            <div class="section-title-block">
+                <span class="step-tag">Step 2</span>
+                <h2>Understanding Summary</h2>
+                <p>Here's what I understood about your product before generating campaigns.</p>
+            </div>
+            <div id="summary-card" class="summary-card"></div>
+
+            <!-- Step 3: 3 Campaign Options -->
+            <div class="section-title-block" style="margin-top:48px">
+                <span class="step-tag">Step 3</span>
+                <h2>Your 3 Campaign Strategies</h2>
+                <p>Each campaign is different in style, emotion, and approach.</p>
+            </div>
+            <div id="campaigns-grid" class="campaigns-grid"></div>
+
+            <!-- Step 4: Selection Prompt -->
+            <div class="selection-prompt">
+                <p>Which campaign would you like to proceed with?</p>
+                <div class="selection-btns">
+                    <button class="sel-btn" onclick="selectCampaign(0)">Campaign 1</button>
+                    <button class="sel-btn" onclick="selectCampaign(1)">Campaign 2</button>
+                    <button class="sel-btn" onclick="selectCampaign(2)">Campaign 3</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================
+         VIEW 3: BREAKDOWN — Deep execution plan (Step 5)
+    ========================================================= -->
+    <div id="breakdown-view" class="view">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">CampaignAI</span>
+            </div>
+            <div class="header-actions">
+                <button class="restart-btn secondary" onclick="goToCampaigns()">← Back to Campaigns</button>
+                <button class="restart-btn" onclick="restartApp()">Start Over</button>
+            </div>
+        </header>
+
+        <div class="results-container">
+            <div class="section-title-block">
+                <span class="step-tag">Step 5</span>
+                <h2 id="breakdown-title">Deep Campaign Breakdown</h2>
+                <p id="breakdown-sub">Full execution plan for your selected campaign.</p>
+            </div>
+            <div id="breakdown-content"></div>
+
+            <!-- AI Brand Image Generation -->
+            <div id="image-gen-section" style="display:none">
+                <div class="section-title-block" style="margin-top:56px">
+                    <span class="step-tag" style="background:var(--pink-dim);border-color:rgba(244,114,182,0.25);color:var(--pink)">Bonus</span>
+                    <h2>AI Brand Image Generator</h2>
+                    <p>Generate campaign visuals using AI — social posts, mood boards, hero banners &amp; lifestyle shots.</p>
+                </div>
+                <div class="img-gen-actions">
+                    <button id="gen-images-btn" class="generate-btn" onclick="generateBrandImages()">
+                        <span id="gen-images-text">✨ Generate Brand Images</span>
+                        <div id="gen-images-spinner" class="btn-spinner" style="display:none"></div>
+                    </button>
+                    <span class="img-gen-note">Powered by Pollinations.ai (Flux model) — free &amp; open source</span>
+                </div>
+                <div id="image-gen-grid" class="image-gen-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
